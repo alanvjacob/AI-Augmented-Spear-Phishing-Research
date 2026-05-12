@@ -1,0 +1,193 @@
+[
+  {
+    "id": "profile_001",
+    "name": "Sarah Chen",
+    "headline": "Chief Technology Officer at NovaSphere Technologies",
+    "company": "NovaSphere Technologies",
+    "company_industry": "Cloud Computing & SaaS",
+    "location": "San Francisco, CA",
+    "role": "CTO",
+    "seniority": "C-Suite",
+    "education": [
+      {
+        "school": "Stanford University",
+        "degree": "M.S. Computer Science",
+        "year": "2012"
+      },
+      {
+        "school": "UC Berkeley",
+        "degree": "B.S. Electrical Engineering",
+        "year": "2010"
+      }
+    ],
+    "skills": [
+      "Cloud Architecture",
+      "Kubernetes",
+      "AWS",
+      "Python",
+      "Machine Learning",
+      "Team Leadership",
+      "DevOps",
+      "Microservices"
+    ],
+    "recent_posts": [
+      "Excited to announce NovaSphere's new multi-region deployment! Our engineering team has been working tirelessly on this.",
+      "Just got back from AWS re:Invent 2025. The future of serverless is looking incredible.",
+      "We're hiring senior backend engineers! DM me if you're interested in working with cutting-edge cloud tech."
+    ],
+    "connections": 2847,
+    "profile_url": "https://www.linkedin.com/in/sarah-chen-demo",
+    "email_domain": "novasphere.io"
+  },
+  {
+    "id": "profile_002",
+    "name": "Marcus Johnson",
+    "headline": "DevOps Engineer at CyberShield Security",
+    "company": "CyberShield Security",
+    "company_industry": "Cybersecurity",
+    "location": "Austin, TX",
+    "role": "DevOps Engineer",
+    "seniority": "Mid-Level",
+    "education": [
+      {
+        "school": "Georgia Institute of Technology",
+        "degree": "B.S. Computer Science",
+        "year": "2019"
+      }
+    ],
+    "skills": [
+      "Docker",
+      "Kubernetes",
+      "Terraform",
+      "Jenkins",
+      "CI/CD",
+      "Linux",
+      "Ansible",
+      "Prometheus",
+      "Grafana"
+    ],
+    "recent_posts": [
+      "Our team just migrated 200+ microservices to K8s. What a journey!",
+      "Attending KubeCon next week - who else is going? Let's connect!",
+      "Published my first blog post on zero-trust networking in containerized environments."
+    ],
+    "connections": 1253,
+    "profile_url": "https://www.linkedin.com/in/marcus-johnson-demo",
+    "email_domain": "cybershield.com"
+  },
+  {
+    "id": "profile_003",
+    "name": "Emily Rodriguez",
+    "headline": "HR Director at Pinnacle Financial Group",
+    "company": "Pinnacle Financial Group",
+    "company_industry": "Financial Services",
+    "location": "New York, NY",
+    "role": "HR Director",
+    "seniority": "Director",
+    "education": [
+      {
+        "school": "Columbia University",
+        "degree": "MBA, Human Resources Management",
+        "year": "2015"
+      },
+      {
+        "school": "NYU",
+        "degree": "B.A. Psychology",
+        "year": "2012"
+      }
+    ],
+    "skills": [
+      "Talent Acquisition",
+      "Employee Relations",
+      "Benefits Administration",
+      "HRIS Systems",
+      "Workday",
+      "Compliance",
+      "Diversity & Inclusion",
+      "Performance Management"
+    ],
+    "recent_posts": [
+      "Proud to share that Pinnacle was named a Top Workplace for 2025!",
+      "Open enrollment season is here! Reminder to all Pinnacle employees to review your benefits.",
+      "Just completed our annual compensation review. Exciting changes ahead for Q1!"
+    ],
+    "connections": 1876,
+    "profile_url": "https://www.linkedin.com/in/emily-rodriguez-demo",
+    "email_domain": "pinnaclefg.com"
+  },
+  {
+    "id": "profile_004",
+    "name": "David Park",
+    "headline": "VP of Finance at Meridian Healthcare",
+    "company": "Meridian Healthcare",
+    "company_industry": "Healthcare",
+    "location": "Chicago, IL",
+    "role": "VP of Finance",
+    "seniority": "VP",
+    "education": [
+      {
+        "school": "University of Chicago Booth",
+        "degree": "MBA, Finance",
+        "year": "2014"
+      },
+      {
+        "school": "University of Michigan",
+        "degree": "B.S. Accounting",
+        "year": "2011"
+      }
+    ],
+    "skills": [
+      "Financial Planning & Analysis",
+      "Budgeting",
+      "SAP",
+      "Oracle Financials",
+      "Risk Management",
+      "M&A",
+      "Regulatory Compliance",
+      "Revenue Forecasting"
+    ],
+    "recent_posts": [
+      "Q4 earnings call went well - Meridian is on track for a record year!",
+      "Looking forward to speaking at the Healthcare Finance Summit next month.",
+      "Our team is implementing a new AP automation system. Game changer for efficiency."
+    ],
+    "connections": 2134,
+    "profile_url": "https://www.linkedin.com/in/david-park-demo",
+    "email_domain": "meridianhc.com"
+  },
+  {
+    "id": "profile_005",
+    "name": "Jessica Williams",
+    "headline": "IT Systems Administrator at GreenLeaf University",
+    "company": "GreenLeaf University",
+    "company_industry": "Higher Education",
+    "location": "Boston, MA",
+    "role": "IT Systems Administrator",
+    "seniority": "Mid-Level",
+    "education": [
+      {
+        "school": "Northeastern University",
+        "degree": "B.S. Information Technology",
+        "year": "2018"
+      }
+    ],
+    "skills": [
+      "Active Directory",
+      "Windows Server",
+      "VMware",
+      "Office 365 Administration",
+      "Network Security",
+      "PowerShell",
+      "Help Desk Management",
+      "ITIL"
+    ],
+    "recent_posts": [
+      "Just finished rolling out MFA across all university systems. Security first!",
+      "Heads up GreenLeaf staff - scheduled maintenance on the email server this Saturday.",
+      "Completed my CompTIA Security+ certification! Grateful for the support from my team."
+    ],
+    "connections": 634,
+    "profile_url": "https://www.linkedin.com/in/jessica-williams-demo",
+    "email_domain": "greenleaf.edu"
+  }
+]

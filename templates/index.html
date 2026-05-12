@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-Augmented Spear Phishing Generator — Educational cybersecurity research tool demonstrating OSINT-driven phishing with LLMs. MITRE ATT&CK Reconnaissance.">
+    <title>AI-Augmented Spear Phishing Generator | Security Research</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>">
+</head>
+<body>
+    <div class="app-container">
+
+        <!-- ═══ Header ═══ -->
+        <header class="app-header">
+            <div class="app-header__icon">🔬</div>
+            <h1 class="app-header__title">AI-Augmented Spear Phishing Generator</h1>
+            <p class="app-header__subtitle">
+                OSINT → LLM → Personalised Phishing Lures&ensp;|&ensp;MITRE ATT&CK Reconnaissance
+            </p>
+            <div class="app-header__badge">
+                ⚠️ EDUCATIONAL / ACADEMIC USE ONLY
+            </div>
+        </header>
+
+        <!-- ═══ Status Bar ═══ -->
+        <div id="status-bar" class="status-bar">
+            <div class="status-chip">
+                <span class="status-dot status-dot--amber"></span>
+                <span>Loading...</span>
+            </div>
+        </div>
+
+        <!-- ═══ Pipeline Visualization ═══ -->
+        <div class="section-header">
+            <span class="section-header__icon">⚡</span>
+            <h2 class="section-header__title">Attack Pipeline</h2>
+        </div>
+        <div class="card">
+            <div class="pipeline">
+                <div class="pipeline-node" id="pipeline-osint">
+                    <span class="pipeline-node__icon">🔍</span>
+                    <span class="pipeline-node__label">OSINT</span>
+                    <span class="pipeline-node__detail">LinkedIn Scraper</span>
+                </div>
+                <span class="pipeline-arrow">→</span>
+                <div class="pipeline-node" id="pipeline-parse">
+                    <span class="pipeline-node__icon">📊</span>
+                    <span class="pipeline-node__label">Parse & Enrich</span>
+                    <span class="pipeline-node__detail">Profile Intelligence</span>
+                </div>
+                <span class="pipeline-arrow">→</span>
+                <div class="pipeline-node" id="pipeline-llm">
+                    <span class="pipeline-node__icon">🤖</span>
+                    <span class="pipeline-node__label">LLM Generation</span>
+                    <span class="pipeline-node__detail">Ollama / Llama 3</span>
+                </div>
+                <span class="pipeline-arrow">→</span>
+                <div class="pipeline-node" id="pipeline-email">
+                    <span class="pipeline-node__icon">✉️</span>
+                    <span class="pipeline-node__label">Phishing Email</span>
+                    <span class="pipeline-node__detail">Personalised Lure</span>
+                </div>
+                <span class="pipeline-arrow">→</span>
+                <div class="pipeline-node" id="pipeline-detect">
+                    <span class="pipeline-node__icon">🛡️</span>
+                    <span class="pipeline-node__label">Detection</span>
+                    <span class="pipeline-node__detail">Indicator Analysis</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ Main Controls ═══ -->
+        <div class="section-header">
+            <span class="section-header__icon">🎯</span>
+            <h2 class="section-header__title">Generate Phishing Email</h2>
+        </div>
+
+        <div class="grid grid--sidebar">
+            <!-- Left: Profile & Scenario Selection -->
+            <div>
+                <!-- Profiles -->
+                <div class="card">
+                    <div class="card__header">
+                        <div class="card__icon">👤</div>
+                        <div>
+                            <div class="card__title">Target Profiles</div>
+                            <div class="card__subtitle">OSINT Intelligence (Demo Data)</div>
+                        </div>
+                    </div>
+                    <div id="profile-list" class="profile-list">
+                        <div class="text-dim text-center">Loading profiles...</div>
+                    </div>
+                </div>
+
+                <!-- Profile Details -->
+                <div id="profile-details" class="card mt-16 hidden" style="font-size:0.85rem; line-height:1.8">
+                </div>
+
+                <!-- Scenarios -->
+                <div class="card mt-16">
+                    <div class="card__header">
+                        <div class="card__icon">⚔️</div>
+                        <div>
+                            <div class="card__title">Attack Scenario</div>
+                            <div class="card__subtitle">Auto-selected if left empty</div>
+                        </div>
+                    </div>
+                    <div id="scenario-grid" class="scenario-grid">
+                        <div class="text-dim text-center">Loading...</div>
+                    </div>
+                </div>
+
+                <!-- Generate Button -->
+                <button id="btn-generate" class="btn-generate" onclick="generateEmail()">
+                    <span class="btn-generate__text">⚡ Generate Phishing Email</span>
+                    <span class="btn-generate__loader"></span>
+                </button>
+            </div>
+
+            <!-- Right: Output & Detection -->
+            <div>
+                <!-- Email Output -->
+                <div class="card">
+                    <div class="card__header">
+                        <div class="card__icon">✉️</div>
+                        <div>
+                            <div class="card__title">Generated Email</div>
+                            <div class="card__subtitle">AI-crafted spear phishing lure</div>
+                        </div>
+                    </div>
+                    <div id="email-output" class="email-output email-output--empty">
+                        Select a profile and click Generate to create a phishing email.
+                    </div>
+                    <div id="generation-info"></div>
+                </div>
+
+                <!-- Detection Analysis -->
+                <div id="detection-section" class="card mt-16 hidden">
+                    <div class="card__header">
+                        <div class="card__icon">🛡️</div>
+                        <div>
+                            <div class="card__title">Detection Analysis</div>
+                            <div class="card__subtitle">Phishing indicator assessment</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid--2col">
+                        <!-- Gauge -->
+                        <div id="detection-gauge" class="detection-gauge">
+                        </div>
+
+                        <!-- Indicators -->
+                        <div>
+                            <h4 style="font-size:0.9rem; margin-bottom:8px">Indicators Found</h4>
+                            <div id="indicator-list" class="indicator-list">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recommendations -->
+                    <div class="mt-24">
+                        <h4 style="font-size:0.9rem; margin-bottom:8px">🛡️ Defense Recommendations</h4>
+                        <div id="rec-list" class="rec-list">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ MITRE ATT&CK ═══ -->
+        <div class="section-header">
+            <span class="section-header__icon">🗺️</span>
+            <h2 class="section-header__title">MITRE ATT&CK — Reconnaissance</h2>
+        </div>
+
+        <!-- Attack Chain -->
+        <div class="card">
+            <div class="card__header">
+                <div class="card__icon">⛓️</div>
+                <div>
+                    <div class="card__title">Attack Chain</div>
+                    <div class="card__subtitle">End-to-end reconnaissance flow</div>
+                </div>
+            </div>
+            <div id="mitre-chain" class="mitre-chain">
+            </div>
+        </div>
+
+        <!-- Technique Cards -->
+        <div class="card mt-24">
+            <div class="card__header">
+                <div class="card__icon">📋</div>
+                <div>
+                    <div class="card__title">Mapped Techniques</div>
+                    <div class="card__subtitle">MITRE ATT&CK framework techniques used in this project</div>
+                </div>
+            </div>
+            <div id="technique-grid" class="technique-grid">
+            </div>
+        </div>
+
+        <!-- ═══ Footer ═══ -->
+        <footer class="app-footer">
+            <p class="app-footer__disclaimer">
+                This tool is developed for educational and academic research purposes only,
+                as part of a Computer &amp; Network Security course project done by Alan V Jacob &amp; Josna Jose.
+                All profiles are synthetic. No real phishing emails are sent.
+            </p>
+            <div class="app-footer__badge">
+                🔬 Academic Research Tool — MITRE ATT&CK Reconnaissance
+            </div>
+        </footer>
+    </div>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
